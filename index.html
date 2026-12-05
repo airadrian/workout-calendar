@@ -23,17 +23,17 @@ h1{font-size:1.5rem;margin:0 0 4px}
 .msg{font-size:.9rem;min-height:1.3em}
 .month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px}
 .month h2{font-size:1.05rem;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dow{font-size:.68rem;color:var(--muted);text-align:center;padding-bottom:2px}
-.c{aspect-ratio:1;border-radius:9px;position:relative;font:inherit;border:0;padding:0;background:none;color:inherit}
+.c{aspect-ratio:1;width:100%;min-width:0;min-height:0;border-radius:9px;position:relative;font:inherit;border:0;padding:0;background:none;color:inherit}
 .c .n{position:absolute;top:4px;left:6px;font-size:.68rem;color:var(--muted)}
 .off{visibility:hidden}
 .out{opacity:.25;background:var(--rest)}
 .rest{background:var(--rest)}
 .rest .n{opacity:.8}
 .w{background:var(--bg);border:2px solid var(--accent);cursor:pointer}
-.w .l{display:block;font-size:1.25rem;font-weight:800;color:var(--accent);padding-top:10px}
-.w .s{display:block;font-size:.58rem;color:var(--muted)}
+.w .l{display:block;font-size:1.1rem;line-height:1.1;font-weight:800;color:var(--accent);padding-top:9px}
+.w .s{display:block;font-size:.58rem;line-height:1.1;color:var(--muted)}
 .w.today{box-shadow:0 0 0 3px var(--text)}
 .rest.today{box-shadow:0 0 0 2px var(--muted)}
 .w.done{background:var(--rest);border-color:var(--line)}
