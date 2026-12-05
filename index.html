@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 Week Home Training Calendar</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--text:#1d1d1f;--muted:#8a8780;--accent:#e4572e;--line:#e6e2d9;--rest:#efece4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141516;--card:#1e2022;--text:#f1efe9;--muted:#8d8a83;--accent:#ff7a50;--line:#2c2f32;--rest:#191b1c}}
+:root[data-theme="dark"]{--bg:#141516;--card:#1e2022;--text:#f1efe9;--muted:#8d8a83;--accent:#ff7a50;--line:#2c2f32;--rest:#191b1c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.9rem}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:20px}
+.bar{height:10px;background:var(--rest);border-radius:6px;position:relative;margin:10px 0 22px}
+.fill{height:100%;background:var(--accent);border-radius:6px;width:0;transition:width .3s}
+.ms{position:absolute;top:14px;transform:translateX(-50%);font-size:.7rem;color:var(--muted);white-space:nowrap}
+.ms.hit{color:var(--accent);font-weight:700}
+.msg{font-size:.9rem;min-height:1.3em}
+.month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px}
+.month h2{font-size:1.05rem;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{font-size:.68rem;color:var(--muted);text-align:center;padding-bottom:2px}
+.c{aspect-ratio:1;border-radius:9px;position:relative;font:inherit;border:0;padding:0;background:none;color:inherit}
+.c .n{position:absolute;top:4px;left:6px;font-size:.68rem;color:var(--muted)}
+.off{visibility:hidden}
+.out{opacity:.25;background:var(--rest)}
+.rest{background:var(--rest)}
+.rest .n{opacity:.8}
+.w{background:var(--bg);border:2px solid var(--accent);cursor:pointer}
+.w .l{display:block;font-size:1.25rem;font-weight:800;color:var(--accent);padding-top:10px}
+.w .s{display:block;font-size:.58rem;color:var(--muted)}
+.w.today{box-shadow:0 0 0 3px var(--text)}
+.rest.today{box-shadow:0 0 0 2px var(--muted)}
+.w.done{background:var(--rest);border-color:var(--line)}
+.w.done .l,.w.done .s{opacity:.35}
+.w.done::after{content:"";position:absolute;inset:4px;border-radius:6px;
+background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--accent) calc(50% - 1.5px),var(--accent) calc(50% + 1.5px),transparent calc(50% + 1.5px)),
+linear-gradient(to bottom right,transparent calc(50% - 1.5px),var(--accent) calc(50% - 1.5px),var(--accent) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:0 0 16px}
+.reset{display:block;margin:8px auto 0;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:8px 14px;font:inherit;font-size:.8rem;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov[hidden]{display:none}
+.md{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:85vh;overflow:auto}
+.md h3{margin:0;font-size:1.2rem}
+.md .dt{color:var(--muted);font-size:.85rem;margin:2px 0 12px}
+.md ol{margin:0 0 12px;padding-left:20px}
+.md li{margin-bottom:8px}
+.md li small{display:block;color:var(--muted)}
+.md .note{font-size:.8rem;color:var(--muted);margin:0 0 14px}
+.go{display:block;width:100%;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;background:var(--accent);color:#fff;cursor:pointer}
+.go.undo{background:var(--rest);color:var(--text);border:1px solid var(--line)}
+.cl{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;padding:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>12 Week Home Training</h1>
+<p class="sub">Dec 7, 2026 to Feb 28, 2027. Train every other day, alternate A and B.</p>
+<div class="prog">
+<strong id="cnt">0 of 42 sessions</strong>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="msg" id="msg"></div>
+</div>
+<p class="legend"><span>A: squat, floor press, row</span><span>B: deadlift, push-ups, pull or row</span><span>Tap a workout day to open it</span></p>
+<div id="cal"></div>
+<button class="reset" id="reset" type="button">Reset calendar</button>
+</main>
+<div class="ov" id="ov" hidden><div class="md" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><p class="dt" id="mdt"></p><ol id="ml"></ol><p class="note">Warm up for 5 minutes first. Rest 1.5 to 3 minutes between sets.</p><button class="go" id="mgo" type="button"></button><button class="cl" id="mcl" type="button">Close</button></div></div>
+<script>
+(function(){
+var KEY="workout-cal-2026",TOTAL=42,DAYS=84,done={};
+var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var MS=[[10,"Reward 1: treat yourself to a good meal"],[20,"Halfway there, check your body weight trend"],[30,"Reward 2: new workout gear or music"],[42,"Done! Time to decide: more weight or a gym?"]];
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function idx(y,m,d){return Math.round((Date.UTC(y,m,d)-Date.UTC(2026,11,7))/864e5)}
+function k(y,m,d){return y+"-"+(m+1)+"-"+d}
+var now=new Date(),tIdx=idx(now.getFullYear(),now.getMonth(),now.getDate());
+var cal=document.getElementById("cal");
+[[2026,11],[2027,0],[2027,1]].forEach(function(ym){
+var y=ym[0],m=ym[1],box=document.createElement("section");box.className="month";
+box.innerHTML="<h2>"+MN[m]+" "+y+"</h2>";
+var g=document.createElement("div");g.className="grid";
+DW.forEach(function(d){var e=document.createElement("div");e.className="dow";e.textContent=d;g.appendChild(e)});
+var first=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),i;
+for(i=0;i<first;i++){var f=document.createElement("div");f.className="c off";g.appendChild(f)}
+for(var d=1;d<=len;d++){
+var n=idx(y,m,d),key=k(y,m,d),el;
+if(n<0||n>=DAYS){el=document.createElement("div");el.className="c out";el.innerHTML='<span class="n">'+d+"</span>"}
+else if(n%2===0){
+var s=n/2;el=document.createElement("button");el.type="button";
+el.className="c w"+(n===tIdx?" today":"")+(done[key]?" done":"");
+el.setAttribute("aria-pressed",done[key]?"true":"false");
+el.innerHTML='<span class="n">'+d+'</span><span class="l">'+(s%2===0?"A":"B")+'</span><span class="s">#'+(s+1)+"</span>";
+(function(el,key,s,y,m,d){el.addEventListener("click",function(){openM(el,key,s,y,m,d)})})(el,key,s,y,m,d)}
+else{el=document.createElement("div");el.className="c rest"+(n===tIdx?" today":"");el.innerHTML='<span class="n">'+d+"</span>"}
+g.appendChild(el)}
+box.appendChild(g);cal.appendChild(box)});
+var bar=document.querySelector(".bar");
+MS.forEach(function(x){var s=document.createElement("span");s.className="ms";s.style.left=(x[0]/TOTAL*100)+"%";s.textContent=x[0];s.dataset.n=x[0];bar.appendChild(s)});
+function upd(){
+var c=Object.keys(done).length;
+document.getElementById("cnt").textContent=c+" of "+TOTAL+" sessions";
+document.getElementById("fill").style.width=(c/TOTAL*100)+"%";
+var t="Cross out your first session to get started.";
+MS.forEach(function(x){if(c>=x[0])t=x[1]});
+if(c>0&&c<MS[0][0])t="Good start. Next reward at 10 sessions.";
+document.getElementById("msg").textContent=t;
+Array.prototype.forEach.call(document.querySelectorAll(".ms"),function(e){e.classList.toggle("hit",c>=+e.dataset.n)})}
+var WK={A:[["Goblet squat or barbell squat","4 x 8 to 12, lower slowly for 3 seconds"],["Floor press","4 x 8 to 12"],["One-arm dumbbell row or loaded backpack row","4 x 10 to 12 per side"],["Pike push-ups or overhead press","3 x 8 to 12"],["Plank","3 x 30 to 60 seconds"]],B:[["Romanian deadlift","4 x 8 to 12"],["Push-ups with feet elevated on a chair","3 sets, stop 2 reps before failure"],["Pull-ups or inverted rows under a sturdy table","4 x 5 to 10"],["Bulgarian split squat or reverse lunge","3 x 8 to 12 per leg"],["Biceps curls and triceps extensions","3 x 12 to 15 each"]]};
+var ov=document.getElementById("ov"),cur=null;
+function mlab(){var b=document.getElementById("mgo"),dn=!!done[cur.key];b.textContent=dn?"Undo: mark as not done":"Cross out this day";b.className="go"+(dn?" undo":"")}
+function openM(el,key,s,y,m,d){
+cur={el:el,key:key};var L=s%2===0?"A":"B";
+document.getElementById("mt").textContent="Session #"+(s+1)+": Workout "+L;
+document.getElementById("mdt").textContent=MN[m]+" "+d+", "+y;
+document.getElementById("ml").innerHTML=WK[L].map(function(x){return "<li>"+x[0]+"<small>"+x[1]+"</small></li>"}).join("");
+mlab();ov.hidden=false;document.getElementById("mgo").focus()}
+function closeM(){ov.hidden=true;cur=null}
+document.getElementById("mgo").addEventListener("click",function(){
+if(!cur)return;var key=cur.key,el=cur.el;
+if(done[key]){delete done[key]}else{done[key]=1}
+el.classList.toggle("done",!!done[key]);el.setAttribute("aria-pressed",done[key]?"true":"false");save();upd();
+if(done[key]){closeM()}else{mlab()}});
+document.getElementById("mcl").addEventListener("click",closeM);
+ov.addEventListener("click",function(e){if(e.target===ov)closeM()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ov.hidden)closeM()});
+var rb=document.getElementById("reset"),rt;
+rb.addEventListener("click",function(){
+if(rb.dataset.arm){done={};save();location.reload();return}
+rb.dataset.arm=1;rb.textContent="Tap again to erase all progress";
+rt=setTimeout(function(){delete rb.dataset.arm;rb.textContent="Reset calendar"},4000)});
+upd();
+})();
+</script>
+</body>
+</html>
